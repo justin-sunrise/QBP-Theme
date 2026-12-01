@@ -13,6 +13,7 @@
     "typekit_kit_id": "",
     "logo": "shopify://shop_images/hdr_allcity_logo.png",
     "logo_width": 150,
+    "favicon": "shopify://shop_images/AllCity_Favicon_2.png",
     "type_header_font": "jost_n6",
     "heading_scale": 100,
     "type_body_font": "jost_n4",
@@ -405,7 +406,7 @@
   },
   "platform_customizations": {
     "custom_css": [
-      "html {scroll-behavior: smooth; }"
+      "html {scroll-behavior: smooth;}"
     ]
   }
 }
