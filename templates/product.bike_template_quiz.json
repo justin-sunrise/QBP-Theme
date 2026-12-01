@@ -18,7 +18,9 @@
         },
         "price": {
           "type": "price",
-          "settings": {}
+          "settings": {
+            "show_installments": true
+          }
         },
         "variant_picker": {
           "type": "variant_picker",
@@ -41,7 +43,6 @@
         },
         "salsa_cycles_quiz_tool_quiz_PhhWnL": {
           "type": "shopify://apps/salsa-cycles-quiz-tool/blocks/quiz/019ddeea-376f-75d3-b4a7-08ca6cf380cf",
-          "disabled": true,
           "settings": {
             "recommendation_id": "{{ product.metafields.custom.bike_fit_quiz.value }}",
             "app_api_url": "https://qbp-shp-prod.sunrisedataburst.com",
@@ -526,6 +527,7 @@
         "color_scheme": "",
         "container_color_scheme": "",
         "open_first_collapsible_row": false,
+        "enable_faq_schema": false,
         "image_ratio": "adapt",
         "desktop_layout": "image_second",
         "padding_top": 48,
@@ -707,6 +709,7 @@
         "color_scheme": "",
         "container_color_scheme": "",
         "open_first_collapsible_row": false,
+        "enable_faq_schema": false,
         "image_ratio": "adapt",
         "desktop_layout": "image_second",
         "padding_top": 36,
@@ -768,7 +771,8 @@
           "type": "heading",
           "settings": {
             "heading": "Warranty Information",
-            "heading_size": "h1"
+            "heading_size": "h1",
+            "make_h1": "no"
           }
         },
         "text_xtWFUz": {
@@ -811,7 +815,10 @@
         "padding_top": 0,
         "padding_bottom": 0,
         "color_scheme": "",
-        "line_height": 4
+        "line_height": 4,
+        "rotate_degree": 0,
+        "negative_rotate": false,
+        "no_repeat": false
       }
     }
   },
