@@ -60,6 +60,38 @@
         "show_text_below": true
       }
     },
+    "rich_text_FBAEYH": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_3RKL7p": {
+          "type": "heading",
+          "settings": {
+            "heading": "Special Offer On Bikes",
+            "heading_size": "h1",
+            "make_h1": "no"
+          }
+        },
+        "text_XzmBwL": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Some extra text</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_3RKL7p",
+        "text_XzmBwL"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
     "image_banner_egKdbr": {
       "type": "image-banner",
       "blocks": {
@@ -154,6 +186,7 @@
   },
   "order": [
     "image_banner_AHePNX",
+    "rich_text_FBAEYH",
     "image_banner_egKdbr",
     "image_with_text_na4F6L"
   ]
