@@ -375,6 +375,12 @@
           "settings": {
             "collection": "socks"
           }
+        },
+        "featured_collection_MCrUyx": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "rims"
+          }
         }
       },
       "block_order": [
@@ -382,7 +388,8 @@
         "featured_collection_8Md8i6",
         "featured_collection_6WDJ7a",
         "featured_collection_NpVXXd",
-        "featured_collection_Lr4Bjr"
+        "featured_collection_Lr4Bjr",
+        "featured_collection_MCrUyx"
       ],
       "settings": {
         "title": "",
