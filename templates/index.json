@@ -352,6 +352,7 @@
         },
         "featured_collection_8Md8i6": {
           "type": "featured_collection",
+          "disabled": true,
           "settings": {
             "collection": "footwear"
           }
@@ -370,6 +371,7 @@
         },
         "featured_collection_Lr4Bjr": {
           "type": "featured_collection",
+          "disabled": true,
           "settings": {
             "collection": "socks"
           }
