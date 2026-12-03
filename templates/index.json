@@ -363,6 +363,12 @@
             "collection": "apparel"
           }
         },
+        "featured_collection_EnxXDi": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "boots"
+          }
+        },
         "featured_collection_NpVXXd": {
           "type": "featured_collection",
           "settings": {
@@ -387,6 +393,7 @@
         "featured_collection_KyTQCh",
         "featured_collection_8Md8i6",
         "featured_collection_6WDJ7a",
+        "featured_collection_EnxXDi",
         "featured_collection_NpVXXd",
         "featured_collection_Lr4Bjr",
         "featured_collection_MCrUyx"
