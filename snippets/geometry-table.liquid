@@ -1,3 +1,36 @@
+{%- comment -%}
+  All-City migration: custom.geometry_table holds the old allcitycycles.com Geometry tab verbatim
+  ({sizes, rows:[{letter, label, values}], notes}). When present it is shown exactly like the old site:
+  old letters/labels/order, millimetres only (the old site had no imperial toggle), note below as plain text.
+  Products without it keep the variant-metafield table below.
+{%- endcomment -%}
+{%- assign old_geo = product.metafields.custom.geometry_table.value -%}
+{%- if old_geo != blank -%}
+<div class="geometry-table-container">
+<div class="geo-table-container">
+<table id="geoTable">
+    <tr>
+        <th scope="col" colspan="2">Size</th>
+        {%- for size in old_geo.sizes -%}
+            <th scope="col">{{ size }}</th>
+        {%- endfor -%}
+    </tr>
+    {%- for row in old_geo.rows -%}
+    <tr>
+        <th scope="row">{{ row.letter }}</th>
+        <th scope="row">{{ row.label }}</th>
+        {%- for value in row.values -%}
+            <td>{{ value }}</td>
+        {%- endfor -%}
+    </tr>
+    {%- endfor -%}
+</table>
+</div>
+{%- for note in old_geo.notes -%}
+<p>{{ note }}</p>
+{%- endfor -%}
+</div>
+{%- else -%}
 <style>
     .conversion-menu{
         display: flex;
@@ -311,3 +344,4 @@ function inchesToMm() {
 }
 
 </script>
+{%- endif -%}
