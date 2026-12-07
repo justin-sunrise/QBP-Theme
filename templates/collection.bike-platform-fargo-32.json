@@ -255,12 +255,23 @@
             "link_label": "Read Velo's Review",
             "link": "https://velo.outsideonline.com/gravel/gravel-gear/salsa-fargo-32-review/"
           }
+        },
+        "column_VpT9NV": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/2026_Salsa_Fargo_32_Review-38.jpg",
+            "title": "Salsa Fargo 32 Steel Review: 32 Coming Through",
+            "text": "",
+            "link_label": "Read the Radavist's Review",
+            "link": "https://theradavist.com/salsa-fargo-32-steel-review-32-coming-through"
+          }
         }
       },
       "block_order": [
         "column_XRcwgA",
         "column_ihA6Ph",
-        "column_MjmFbx"
+        "column_MjmFbx",
+        "column_VpT9NV"
       ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
@@ -269,8 +280,8 @@
         "image_width": "full",
         "image_ratio": "adapt",
         "content_label": "",
-        "columns_desktop": 3,
-        "swipe_on_desktop": false,
+        "columns_desktop": 4,
+        "swipe_on_desktop": true,
         "column_alignment": "left",
         "background_style": "primary",
         "button_label": "",
