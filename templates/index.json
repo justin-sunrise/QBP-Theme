@@ -221,7 +221,7 @@
             "image": "shopify://shop_images/45nrth-cat-thumb-studded-bike-tires-1000x1000.jpg",
             "title": "Studded Tires",
             "text": "",
-            "link_label": "Shop Studded Tires",
+            "link_label": "Explore the Range",
             "link": "shopify://collections/studded-bike-tires"
           }
         },
@@ -231,7 +231,7 @@
             "image": "shopify://shop_images/45nrth-cat-thumb-pogies-1000x1000.jpg",
             "title": "Pogies",
             "text": "",
-            "link_label": "Shop Pogies",
+            "link_label": "Shop Now",
             "link": "shopify://collections/pogies"
           }
         }
