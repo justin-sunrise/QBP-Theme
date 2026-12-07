@@ -1,15 +1,15 @@
 {%- comment -%}
-  Old-site Frame Spec: if the product has custom.frame_spec_table (json [{label, value}], copied verbatim
-  from the old allcitycycles.com page), show exactly those rows, labels and order. Otherwise fall back
-  to the original metaobject-based list below.
+  All-City migration: custom.frame_spec_lines = list of "Spec Line" entries (Label, Value) — the old
+  allcitycycles.com Frame Spec tab, editable in the admin. When present those lines are shown in that order.
+  Otherwise the original metaobject-based list below is used.
 {%- endcomment -%}
-{%- assign old_frame_specs = product.metafields.custom.frame_spec_table.value -%}
-{%- if old_frame_specs != blank -%}
+{%- assign spec_lines = product.metafields.custom.frame_spec_lines.value -%}
+{%- if spec_lines != blank -%}
 <ul class="container-data-list">
-{%- for row in old_frame_specs -%}
+{%- for line in spec_lines -%}
     <li>
-        <span class="frame-spec-label">{{ row.label }}</span>
-        <span>{{ row.value }}</span>
+        <span class="frame-spec-label">{{ line.label.value | escape }}</span>
+        <span>{{ line.value.value | escape }}</span>
     </li>
 {%- endfor -%}
 </ul>
