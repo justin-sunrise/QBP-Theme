@@ -1,3 +1,19 @@
+{%- comment -%}
+  Old-site Frame Spec: if the product has custom.frame_spec_table (json [{label, value}], copied verbatim
+  from the old allcitycycles.com page), show exactly those rows, labels and order. Otherwise fall back
+  to the original metaobject-based list below.
+{%- endcomment -%}
+{%- assign old_frame_specs = product.metafields.custom.frame_spec_table.value -%}
+{%- if old_frame_specs != blank -%}
+<ul class="container-data-list">
+{%- for row in old_frame_specs -%}
+    <li>
+        <span class="frame-spec-label">{{ row.label }}</span>
+        <span>{{ row.value }}</span>
+    </li>
+{%- endfor -%}
+</ul>
+{%- else -%}
 <ul class="container-data-list">
     {% if object.design_wheel_tire_sizes.value != blank %}
     <li>
@@ -234,3 +250,4 @@
     </li>
 {% endif %}
 </ul>
+{%- endif -%}
