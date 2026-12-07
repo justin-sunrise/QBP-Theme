@@ -219,7 +219,7 @@
           "type": "column",
           "settings": {
             "image": "shopify://shop_images/45nrth-cat-thumb-studded-bike-tires-1000x1000.jpg",
-            "title": "",
+            "title": "Studded Tires",
             "text": "",
             "link_label": "Shop Studded Tires",
             "link": "shopify://collections/studded-bike-tires"
@@ -229,7 +229,7 @@
           "type": "column",
           "settings": {
             "image": "shopify://shop_images/45nrth-cat-thumb-pogies-1000x1000.jpg",
-            "title": "",
+            "title": "Pogies",
             "text": "",
             "link_label": "Shop Pogies",
             "link": "shopify://collections/pogies"
