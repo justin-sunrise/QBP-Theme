@@ -1,4 +1,20 @@
 <div class="build-kit-container">
+{%- comment -%}
+  All-City migration: custom.build_specs holds the old allcitycycles.com Build Specs tab verbatim
+  ([{label, value}] in the old order). When present it is shown exactly like the old site: one flat list,
+  no group headings, no footnote. Products without it keep the grouped layout below.
+{%- endcomment -%}
+{%- assign old_build_specs = product.metafields.custom.build_specs.value -%}
+{%- if old_build_specs != blank -%}
+    <ul class="container-data-list">
+    {%- for row in old_build_specs -%}
+        <li class="data-list-row">
+            <p class="table--label">{{ row.label }}</p>
+            <p>{{ row.value }}</p>
+        </li>
+    {%- endfor -%}
+    </ul>
+{%- else -%}
     {% if product.metafields.custom.frameset_frame.value != blank  or product.metafields.custom.frameset_color.value != blank or product.metafields.custom.frameset_fork.value != blank  or product.metafields.custom.frameset_suspension_fork.value != blank or product.metafields.custom.frameset_rear_shock.value != blank %}
     <h3 class="heading-0-2-241">Frameset</h3>
     <ul class="container-data-list">
@@ -361,4 +377,5 @@
     </ul>
     {% endif %}
     <p><small>*Specifications are subject to change without notice</small></p>
+{%- endif -%}
 </div>
