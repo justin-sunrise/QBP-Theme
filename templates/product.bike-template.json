@@ -221,7 +221,7 @@
         "heading_LxtnNw": {
           "type": "heading",
           "settings": {
-            "heading": "Lively, Spirited, Stable",
+            "heading": "{{ product.metafields.custom.extended_copy_header.value }}",
             "heading_size": "h2",
             "make_h1": "no"
           }
@@ -229,7 +229,7 @@
         "text_PpmjL8": {
           "type": "text",
           "settings": {
-            "text": "<p>The All-City Cosmic Stallion GRX is thoroughly modern and classically styled – all on a lightweight disc-brake frameset. With the latest development of fork-mounted cargo solutions, the Cosmic Stallion GRX brings uncluttered potential to gravel riders and beyond. From fast sprints to all-day epics, this race-ready steel machine sets a new standard for beauty and functionality.</p>"
+            "text": "<p></p>{{ product.metafields.custom.extended_copy_text | metafield_tag }}"
           }
         }
       },
