@@ -212,54 +212,6 @@
         "show_text_below": true
       }
     },
-    "multicolumn_fptpmX": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_QpKaPz": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/45nrth-cat-thumb-studded-bike-tires-1000x1000.jpg",
-            "title": "",
-            "text": "",
-            "link_label": "Shop Studded Tires",
-            "link": "shopify://collections/studded-bike-tires"
-          }
-        },
-        "column_MV9hcX": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/45nrth-cat-thumb-pogies-1000x1000.jpg",
-            "title": "",
-            "text": "",
-            "link_label": "Shop Pogies",
-            "link": "shopify://collections/pogies"
-          }
-        }
-      },
-      "block_order": [
-        "column_QpKaPz",
-        "column_MV9hcX"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Winter Cycling Essentials",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "content_label": "",
-        "columns_desktop": 2,
-        "swipe_on_desktop": false,
-        "column_alignment": "left",
-        "background_style": "primary",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
     "image_with_text_AhLfeD": {
       "type": "image-with-text",
       "blocks": {
@@ -467,7 +419,6 @@
     "image_banner_MQRJG3",
     "image_banner_hLgEzj",
     "image_banner_NqYQjK",
-    "multicolumn_fptpmX",
     "image_with_text_AhLfeD",
     "featured_collection",
     "rich_text_Dkz6wG",
