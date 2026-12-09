@@ -199,6 +199,9 @@
         "paragraph_xVpENM",
         "email_form_cXtYBx"
       ],
+      "custom_css": [
+        ".newsletter-form__field-wrapper .field__input {background: rgba(244,244,244,0.6);}"
+      ],
       "name": "t:sections.newsletter.presets.name",
       "settings": {
         "color_scheme": "scheme-4",
