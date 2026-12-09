@@ -229,7 +229,7 @@
                             {% for inclusion in product.metafields.custom.frame_specs.value %}
                                 <p>{{ inclusion.title.value }}</p>
                             {% endfor %}
-                            {% if product.metafields.custom.frame_spec_lines != blank or product.metafields.custom.frame_specs != blank %}
+                            {% if product.metafields.custom.frame_specs != blank %}
                                {% render 'frame-spec-list' object: product.metafields.custom.frame_specs.value %}
                             {% endif %}
                         </div>

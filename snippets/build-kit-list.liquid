@@ -1,20 +1,4 @@
 <div class="build-kit-container">
-{%- comment -%}
-  All-City migration: custom.build_spec_lines = list of "Spec Line" entries (Label, Value) — the old
-  allcitycycles.com Build Specs tab, editable in the admin. When present it is shown like the old site:
-  one flat list in that order, no group headings, no footnote. Products without it keep the grouped layout below.
-{%- endcomment -%}
-{%- assign spec_lines = product.metafields.custom.build_spec_lines.value -%}
-{%- if spec_lines != blank -%}
-    <ul class="container-data-list">
-    {%- for line in spec_lines -%}
-        <li class="data-list-row">
-            <p class="table--label">{{ line.label.value | escape }}</p>
-            <p>{{ line.value.value | escape }}</p>
-        </li>
-    {%- endfor -%}
-    </ul>
-{%- else -%}
     {% if product.metafields.custom.frameset_frame.value != blank  or product.metafields.custom.frameset_color.value != blank or product.metafields.custom.frameset_fork.value != blank  or product.metafields.custom.frameset_suspension_fork.value != blank or product.metafields.custom.frameset_rear_shock.value != blank %}
     <h3 class="heading-0-2-241">Frameset</h3>
     <ul class="container-data-list">
@@ -377,5 +361,4 @@
     </ul>
     {% endif %}
     <p><small>*Specifications are subject to change without notice</small></p>
-{%- endif -%}
 </div>
