@@ -32,18 +32,42 @@
   id="metric-table-values"
   class="geo-table-container"
 >
+{%- comment -%}
+  One column per size. Use the option named "Size" (or one whose name contains "size", e.g. "Frame Size");
+  fall back to the first option. For each size value, take the first variant with that size, so other
+  options (e.g. Color) don't add duplicate columns.
+{%- endcomment -%}
+{%- assign size_option = product.options_with_values | where: 'name', 'Size' | first -%}
+{%- if size_option == blank -%}
+  {%- for option in product.options_with_values -%}
+    {%- assign option_name = option.name | downcase -%}
+    {%- if option_name contains 'size' -%}
+      {%- assign size_option = option -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if size_option == blank -%}
+  {%- assign size_option = product.options_with_values | first -%}
+{%- endif -%}
+{%- assign size_option_key = 'option' | append: size_option.position -%}
+{%- assign size_option_index = size_option.position | minus: 1 -%}
+{%- assign geo_variants = '' | split: '' -%}
+{%- for value in size_option.values -%}
+  {%- assign value_name = value.name | default: value -%}
+  {%- assign size_variant = product.variants | where: size_option_key, value_name | slice: 0, 1 -%}
+  {%- assign geo_variants = geo_variants | concat: size_variant -%}
+{%- endfor -%}
 <table id="geoTable">
     <tr>
-        {%  for option in product.options_with_values %}
-            <th scope="col">{{ option.name }}</th>
-            {%- for value in option.values -%}
-                <th scope="col">{{ value }}</th>
-            {%- endfor -%}
-        {% endfor %}
+        <th scope="col">{{ size_option.name }}</th>
+        {%- for variant in geo_variants -%}
+            <th scope="col">{{ variant.options[size_option_index] }}</th>
+        {%- endfor -%}
     </tr>
     <tr>
         <th scope="row">A. Effective Top Tube</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.effective_top_tube.value %}
                 <span data-unit="mm">{{ field }}</span>{% unless forloop.last %}-{% endunless %}
@@ -53,7 +77,7 @@
     </tr>
     <tr>
         <th scope="row">B. Stand Over</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.stand_over.value %}
                 <span data-unit="mm">{{ field }}</span>{% unless forloop.last %}-{% endunless %}
@@ -63,7 +87,7 @@
     </tr>
     <tr>
         <th scope="row">C. Reach</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.reach.value %}
                 <span data-unit="mm">{{ field }}</span>{% unless forloop.last %}-{% endunless %}
@@ -73,7 +97,7 @@
     </tr>
     <tr>
         <th scope="row">D. Stack</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.stack.value %}
                 <span data-unit="mm">{{ field }}</span>{% unless forloop.last %}-{% endunless %}
@@ -83,7 +107,7 @@
     </tr>
     <tr>
         <th scope="row">E. Total Seat Tube Length</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.total_seat_tube_length.value %}
                 <span data-unit="mm">{{ field }}</span>{% unless forloop.last %}-{% endunless %}
@@ -93,7 +117,7 @@
     </tr>
     <tr>
         <th scope="row">F. Headtube Length</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.headtube_length.value %}
                 <span data-unit="mm">{{ field }}</span>{% unless forloop.last %}-{% endunless %}
@@ -103,7 +127,7 @@
     </tr>
     <tr>
         <th scope="row">G. Headtube Angle</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.headtube_angle.value %}
                 <div>{{ field }}</div>{% unless forloop.last %}-{% endunless %}
@@ -113,7 +137,7 @@
     </tr>
     <tr>
         <th scope="row">H. Seat Tube Angle</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.seat_tube_angle.value %}
                 <div>{{ field }}</div>{% unless forloop.last %}-{% endunless %}
@@ -123,7 +147,7 @@
     </tr>
     <tr>
         <th scope="row">I. BB Drop</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.bb_drop.value %}
                 <span data-unit="mm">{{ field }}</span>{% unless forloop.last %}-{% endunless %}
@@ -134,7 +158,7 @@
   {% if product.variants[0].metafields.custom.bb_height.value != blank %}
     <tr>
         <th scope="row">J. BB Height</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.bb_height.value %}
                 <span data-unit="mm">{{ field }}</span>{% unless forloop.last %}-{% endunless %}
@@ -145,7 +169,7 @@
     {% endif %}
     <tr>
         <th scope="row">K. Chainstay Length</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.chainstay_length.value %}
                 <span data-unit="mm">{{ field }}</span>{% unless forloop.last %}-{% endunless %}
@@ -155,19 +179,19 @@
     </tr>
     <tr>
         <th scope="row">L. Fork Length Axle to Crown</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td><span data-unit="mm">{{ variant.metafields.custom.fork_length_axle_to_crown.value }}</span></td>
         {% endfor %}
     </tr>
     <tr>
         <th scope="row">M. Fork Offset</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td><span data-unit="mm">{{ variant.metafields.custom.fork_offset.value }}</span></td>
         {% endfor %}
     </tr>
     <tr>
         <th scope="row">N. Wheelbase</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.wheelbase.value %}
                 <span data-unit="mm">{{ field }}</span>{% unless forloop.last %}-{% endunless %}
@@ -177,13 +201,13 @@
     </tr>
     <tr>
         <th scope="row">Crank Arm Length</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td><span data-unit="mm">{{ variant.metafields.custom.crank_arm_length.value }}</span></td>
         {% endfor %}
     </tr>
     <tr>
         <th scope="row">Handlebar Width</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
           {% if variant.metafields.custom.handlebar_width.value != blank and variant.metafields.custom.handlebar_widths.value == blank %}
             <td><span data-unit="handle">{{ variant.metafields.custom.handlebar_width.value }}</span></td>
           {% endif %}
@@ -198,7 +222,7 @@
     </tr>
     <tr>
         <th scope="row">Recommended Rider Height</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td>
                 {% for field in variant.metafields.custom.recommended_rider_height.value %}
                     <span data-unit="cm">{{ field }}</span>{% unless forloop.last %} -{% endunless %}
@@ -208,7 +232,7 @@
     </tr>
     <tr>
         <th scope="row">Stem Length</th>
-        {% for variant in product.variants %}
+        {% for variant in geo_variants %}
             <td><span data-unit="mm">{{ variant.metafields.custom.stem_length.value }}</span></td>
         {% endfor %}
     </tr>
