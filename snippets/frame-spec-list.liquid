@@ -101,10 +101,15 @@
         <span>{{ object.shock_mount_fore.value }}</span>
     </li>
 {% endif %}
-{% if object.hock_mount_aft.value != blank %}
+{%- comment -%}
+  Older entries use the misspelled field key "hock_mount_aft". Prefer the correct
+  "shock_mount_aft" and fall back to the old key so both keep working.
+{%- endcomment -%}
+{%- assign shock_mount_aft = object.shock_mount_aft.value | default: object.hock_mount_aft.value -%}
+{% if shock_mount_aft != blank %}
     <li>
         <span class="frame-spec-label">Shock Mount, Aft</span>
-        <span>{{ object.shock_mount_aft.value }}</span>
+        <span>{{ shock_mount_aft }}</span>
     </li>
 {% endif %}
 {% if object.pivot_kit.value != blank %}
