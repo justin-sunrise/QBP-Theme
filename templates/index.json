@@ -55,7 +55,7 @@
           "type": "heading",
           "settings": {
             "heading": "Stay in touch with All-City",
-            "heading_size": "h1",
+            "heading_size": "h0",
             "make_h1": false
           }
         },
