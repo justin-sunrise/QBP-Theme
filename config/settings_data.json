@@ -406,7 +406,9 @@
   },
   "platform_customizations": {
     "custom_css": [
-      "html {scroll-behavior: smooth;}"
+      "html {scroll-behavior: smooth;}",
+      "body {display: flex; flex-direction: column; min-height: 100vh;}",
+      "#MainContent {flex: 1 0 auto;}"
     ]
   }
 }
