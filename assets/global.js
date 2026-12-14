@@ -649,7 +649,144 @@ class MenuDrawer extends HTMLElement {
   }
 }
 
-customElements.define('menu-drawer', MenuDrawer);
+// <menu-drawer> is only used by the collection/search facets drawer (snippets/facets.liquid),
+// which is built from <details>/<summary> rather than the header's buttons. MenuDrawer above
+// is button-based (for HeaderDrawer), so the facets drawer gets its own details-based class.
+class FacetsMenuDrawer extends HTMLElement {
+  constructor() {
+    super();
+    this.mainDetailsToggle = this.querySelector('details');
+    this.addEventListener('keyup', this.onKeyUp.bind(this));
+    this.addEventListener('focusout', this.onFocusOut.bind(this));
+    this.bindEvents();
+  }
+
+  // Called again by facets.js after filters re-render; skip elements already bound.
+  bindEvents() {
+    this.querySelectorAll('summary').forEach((summary) => {
+      if (summary.dataset.menuDrawerBound) return;
+      summary.dataset.menuDrawerBound = 'true';
+      summary.addEventListener('click', this.onSummaryClick.bind(this));
+    });
+    this.querySelectorAll('button:not(.localization-selector):not(.country-selector__close-button):not(.country-filter__reset-button)').forEach((button) => {
+      if (button.dataset.menuDrawerBound) return;
+      button.dataset.menuDrawerBound = 'true';
+      button.addEventListener('click', this.onCloseButtonClick.bind(this));
+    });
+  }
+
+  isDrawerOpen() {
+    return !!this.mainDetailsToggle && this.mainDetailsToggle.hasAttribute('open');
+  }
+
+  onKeyUp(event) {
+    if (event.code.toUpperCase() !== 'ESCAPE') return;
+    const openDetailsElement = event.target.closest('details[open]');
+    if (!openDetailsElement) return;
+
+    openDetailsElement === this.mainDetailsToggle
+      ? this.closeMenuDrawer(event, openDetailsElement.querySelector('summary'))
+      : this.closeSubmenu(openDetailsElement);
+  }
+
+  onSummaryClick(event) {
+    const summaryElement = event.currentTarget;
+    const detailsElement = summaryElement.parentNode;
+    const parentMenuElement = detailsElement.closest('.has-submenu');
+    const isOpen = detailsElement.hasAttribute('open');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const addTrapFocus = () => {
+      trapFocus(summaryElement.nextElementSibling, detailsElement.querySelector('button'));
+      summaryElement.nextElementSibling.removeEventListener('transitionend', addTrapFocus);
+    };
+
+    if (detailsElement === this.mainDetailsToggle) {
+      if (isOpen) event.preventDefault();
+      isOpen ? this.closeMenuDrawer(event, summaryElement) : this.openMenuDrawer(summaryElement);
+
+      if (window.matchMedia('(max-width: 990px)').matches) {
+        document.documentElement.style.setProperty('--viewport-height', `${window.innerHeight}px`);
+      }
+    } else {
+      setTimeout(() => {
+        detailsElement.classList.add('menu-opening');
+        summaryElement.setAttribute('aria-expanded', true);
+        parentMenuElement && parentMenuElement.classList.add('submenu-open');
+        !reducedMotion || reducedMotion.matches
+          ? addTrapFocus()
+          : summaryElement.nextElementSibling.addEventListener('transitionend', addTrapFocus);
+      }, 100);
+    }
+  }
+
+  openMenuDrawer(summaryElement) {
+    setTimeout(() => {
+      this.mainDetailsToggle.classList.add('menu-opening');
+    });
+    summaryElement.setAttribute('aria-expanded', true);
+    trapFocus(this.mainDetailsToggle, summaryElement);
+    document.body.classList.add(`overflow-hidden-${this.dataset.breakpoint}`);
+  }
+
+  closeMenuDrawer(event, elementToFocus = false) {
+    if (event === undefined) return;
+
+    this.mainDetailsToggle.classList.remove('menu-opening');
+    this.mainDetailsToggle.querySelectorAll('details').forEach((details) => {
+      details.removeAttribute('open');
+      details.classList.remove('menu-opening');
+    });
+    this.mainDetailsToggle.querySelectorAll('.submenu-open').forEach((submenu) => {
+      submenu.classList.remove('submenu-open');
+    });
+    document.body.classList.remove(`overflow-hidden-${this.dataset.breakpoint}`);
+    removeTrapFocus(elementToFocus);
+    this.closeAnimation(this.mainDetailsToggle);
+
+    if (event instanceof KeyboardEvent && elementToFocus) elementToFocus.setAttribute('aria-expanded', false);
+  }
+
+  onFocusOut() {
+    setTimeout(() => {
+      if (this.isDrawerOpen() && !this.contains(document.activeElement)) this.closeMenuDrawer(new Event('focusout'));
+    });
+  }
+
+  onCloseButtonClick(event) {
+    const detailsElement = event.currentTarget.closest('details');
+    if (!detailsElement || detailsElement === this.mainDetailsToggle) return;
+    this.closeSubmenu(detailsElement);
+  }
+
+  closeSubmenu(detailsElement) {
+    const parentMenuElement = detailsElement.closest('.submenu-open');
+    parentMenuElement && parentMenuElement.classList.remove('submenu-open');
+    detailsElement.classList.remove('menu-opening');
+    detailsElement.querySelector('summary').setAttribute('aria-expanded', false);
+    removeTrapFocus(detailsElement.querySelector('summary'));
+    this.closeAnimation(detailsElement);
+  }
+
+  closeAnimation(detailsElement) {
+    let animationStart;
+
+    const handleAnimation = (time) => {
+      if (animationStart === undefined) animationStart = time;
+      if (time - animationStart < 400) {
+        window.requestAnimationFrame(handleAnimation);
+      } else {
+        detailsElement.removeAttribute('open');
+        const parentOpen = detailsElement.closest('details[open]');
+        if (parentOpen) trapFocus(parentOpen, detailsElement.querySelector('summary'));
+      }
+    };
+
+    window.requestAnimationFrame(handleAnimation);
+  }
+}
+
+customElements.define('menu-drawer', FacetsMenuDrawer);
 
 // HeaderDrawer extends MenuDrawer with header-specific functionality
 class HeaderDrawer extends MenuDrawer {
