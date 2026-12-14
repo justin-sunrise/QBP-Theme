@@ -657,7 +657,6 @@ class FacetsMenuDrawer extends HTMLElement {
     super();
     this.mainDetailsToggle = this.querySelector('details');
     this.addEventListener('keyup', this.onKeyUp.bind(this));
-    this.addEventListener('focusout', this.onFocusOut.bind(this));
     this.bindEvents();
   }
 
@@ -747,11 +746,8 @@ class FacetsMenuDrawer extends HTMLElement {
     if (event instanceof KeyboardEvent && elementToFocus) elementToFocus.setAttribute('aria-expanded', false);
   }
 
-  onFocusOut() {
-    setTimeout(() => {
-      if (this.isDrawerOpen() && !this.contains(document.activeElement)) this.closeMenuDrawer(new Event('focusout'));
-    });
-  }
+  // No focusout-to-close: iOS Safari doesn't focus a tapped <summary>, so focus drops to <body>
+  // and a focusout handler would close the drawer whenever a filter type is tapped.
 
   onCloseButtonClick(event) {
     const detailsElement = event.currentTarget.closest('details');
