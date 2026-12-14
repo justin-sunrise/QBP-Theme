@@ -30,6 +30,7 @@
         },
         "image_cC9Kdn": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/A360-Badge.svg",
             "image_width": 100,
