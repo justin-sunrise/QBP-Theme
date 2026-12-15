@@ -154,7 +154,7 @@
           "background": "#ffffff",
           "background_gradient": "",
           "text": "#121212",
-          "button": "#0094ca",
+          "button": "#007AA7",
           "button_label": "#ffffff",
           "secondary_button_label": "#121212",
           "shadow": "#121212"
@@ -199,7 +199,7 @@
           "background_gradient": "",
           "text": "#ffffff",
           "button": "#ffffff",
-          "button_label": "#0094ca",
+          "button_label": "#007AA7",
           "secondary_button_label": "#ffffff",
           "shadow": "#121212"
         }
