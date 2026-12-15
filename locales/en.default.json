@@ -265,7 +265,11 @@
         "comment": "Comment",
         "send": "Send",
         "post_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
-        "error_heading": "Please adjust the following:"
+        "error_heading": "Please adjust the following:",
+        "required": "This field is required.",
+        "name_invalid": "Name can only contain letters, spaces, hyphens and apostrophes.",
+        "email_invalid": "Enter a valid email address, like name@example.com.",
+        "phone_invalid": "Enter a valid phone number, like (555) 555-5555."
       }
     },
     "404": {
