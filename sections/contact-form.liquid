@@ -1,4 +1,5 @@
 {{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'contact-form.js' | asset_url }}" defer="defer"></script>
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -52,7 +53,7 @@
         </ul>
       {%- endif -%}
       <div class="contact__fields">
-        <div class="field">
+        <div class="field field--with-error">
           <input
             class="field__input"
             autocomplete="name"
@@ -60,9 +61,21 @@
             id="ContactForm-name"
             name="contact[{{ 'templates.contact.form.name' | t }}]"
             value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+            pattern="[\p{L}\p{M}\s'’\-]+"
+            data-validate
+            data-error-invalid="{{ 'templates.contact.form.name_invalid' | t | escape }}"
             placeholder="{{ 'templates.contact.form.name' | t }}"
           >
           <label class="field__label" for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
+          <small class="contact__field-error" id="ContactForm-name-error" hidden>
+            <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+            <span class="form__message">
+              <span class="svg-wrapper">
+                {{- 'icon-error.svg' | inline_asset_content -}}
+              </span>
+              <span class="contact__field-error-text"></span>
+            </span>
+          </small>
         </div>
         <div class="field field--with-error">
           <input
@@ -74,7 +87,12 @@
             spellcheck="false"
             autocapitalize="off"
             value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            required
             aria-required="true"
+            pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}"
+            data-validate
+            data-error-required="{{ 'templates.contact.form.required' | t | escape }}"
+            data-error-invalid="{{ 'templates.contact.form.email_invalid' | t | escape }}"
             {% if form.errors contains 'email' %}
               aria-invalid="true"
               aria-describedby="ContactForm-email-error"
@@ -86,45 +104,79 @@
             <span aria-hidden="true">*</span></label
           >
           {%- if form.errors contains 'email' -%}
-            <small class="contact__field-error" id="ContactForm-email-error">
-              <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
-              <span class="form__message">
-                <span class="svg-wrapper">
-                  {{- 'icon-error.svg' | inline_asset_content -}}
-                </span>
-                {{- form.errors.translated_fields.email | capitalize }}
-                {{ form.errors.messages.email -}}
+          <small class="contact__field-error" id="ContactForm-email-error">
+            <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+            <span class="form__message">
+              <span class="svg-wrapper">
+                {{- 'icon-error.svg' | inline_asset_content -}}
               </span>
-            </small>
+              <span class="contact__field-error-text">{{- form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email -}}</span>
+            </span>
+          </small>
+          {%- else -%}
+          <small class="contact__field-error" id="ContactForm-email-error" hidden>
+            <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+            <span class="form__message">
+              <span class="svg-wrapper">
+                {{- 'icon-error.svg' | inline_asset_content -}}
+              </span>
+              <span class="contact__field-error-text"></span>
+            </span>
+          </small>
           {%- endif -%}
         </div>
       </div>
-      <div class="field">
+      <div class="field field--with-error">
         <input
           type="tel"
           id="ContactForm-phone"
           class="field__input"
           autocomplete="tel"
           name="contact[{{ 'templates.contact.form.phone' | t }}]"
-          pattern="[0-9\-]*"
+          pattern="(?=(?:\D*\d){7,15}\D*$)\+?[\d\s\(\)\.\-]+"
+          data-validate
+          data-error-invalid="{{ 'templates.contact.form.phone_invalid' | t | escape }}"
           value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
           placeholder="{{ 'templates.contact.form.phone' | t }}"
         >
         <label class="field__label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
+          <small class="contact__field-error" id="ContactForm-phone-error" hidden>
+          <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+          <span class="form__message">
+            <span class="svg-wrapper">
+              {{- 'icon-error.svg' | inline_asset_content -}}
+            </span>
+            <span class="contact__field-error-text"></span>
+          </span>
+        </small>
       </div>
-      <div class="field">
+      <div class="field field--with-error">
         <textarea
           rows="10"
           id="ContactForm-body"
           class="text-area field__input"
           name="contact[{{ 'templates.contact.form.comment' | t }}]"
+          required
+          aria-required="true"
+          data-validate
+          data-error-required="{{ 'templates.contact.form.required' | t | escape }}"
           placeholder="{{ 'templates.contact.form.comment' | t }}"
         >
           {{- form.body -}}
         </textarea>
         <label class="form__label field__label" for="ContactForm-body">
-          {{- 'templates.contact.form.comment' | t -}}
+          {{- 'templates.contact.form.comment' | t }}
+          <span aria-hidden="true">*</span>
         </label>
+          <small class="contact__field-error" id="ContactForm-body-error" hidden>
+          <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+          <span class="form__message">
+            <span class="svg-wrapper">
+              {{- 'icon-error.svg' | inline_asset_content -}}
+            </span>
+            <span class="contact__field-error-text"></span>
+          </span>
+        </small>
       </div>
       <div class="contact__button">
         <button type="submit" class="button">
