@@ -1,0 +1,33 @@
+{%- comment -%}
+  Locally.com tracking pixel, rendered on every page from layout/theme.liquid.
+  The Locally subdomain comes from Theme settings > Brand > Store brand.
+  Brands without a Locally account output nothing. Skipped in the theme editor.
+
+  Usage:
+  {% render 'locally-tracking' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign locally_subdomain = ''
+  case settings.store_brand
+    when 'salsa'
+      assign locally_subdomain = 'salsa-cycles'
+    when 'surly'
+      assign locally_subdomain = 'surly-bikes'
+    when 'teravail'
+      assign locally_subdomain = 'teravail'
+    when '45nrth'
+      assign locally_subdomain = '45nrth'
+  endcase
+-%}
+
+{%- if locally_subdomain != blank and request.design_mode == false -%}
+  <!-- LOCALLY TRACKING PIXEL CODE -->
+  <script id="lcly-track-pixel-js">
+!function(s,h,op,l,o,c,a,ll,y){var e="";(op=function(){setTimeout(()=>{try{var t=s.location.pathname+s.location.search;if(t===e)return;if(e=t,l=encodeURIComponent(h.referrer),o=new URLSearchParams(new URL(s.location.href).search),c=new URLSearchParams,o.forEach((v,k)=>{k.startsWith("utm_")&&c.append(k,v)}),[...c].length<1&&l)try{var n=new URLSearchParams(new URL(decodeURIComponent(l)).search),r=new URL(s.location.href);n.forEach((v,k)=>{k.startsWith("utm_")&&(c.append(k,v),r.searchParams.set(k,v))}),history.replaceState(null,"",r.toString())}catch(e){console.warn("Referrer parse error",e)}(ll=h.createElement("img")).id="lcly_px",ll.src=`https://{{ locally_subdomain }}.locally.com/px?r=${l}&u=${encodeURIComponent(s.location.href)}&${c}`,ll.width=1,ll.height=1,ll.style.display="none",h.body?h.body.appendChild(ll):h.addEventListener("DOMContentLoaded",()=>h.body.appendChild(ll)),ll.onload=setTimeout(()=>ll.remove(),500)}catch(e){console.error("Pixel tracking error:",e)}},50)})(),"navigation"in s&&"function"==typeof s.navigation.addEventListener?s.navigation.addEventListener("navigate",op):(s.addEventListener("popstate",op),y=history.pushState,history.pushState=function(){y.apply(this,arguments),op()})}(window,document);
+  </script>
+  <noscript>
+    <img src="https://{{ locally_subdomain }}.locally.com/px?utm_source=noscript" width="1" height="1" style="display: none;" alt="">
+  </noscript>
+  <!-- END LOCALLY TRACKING PIXEL CODE -->
+{%- endif -%}
