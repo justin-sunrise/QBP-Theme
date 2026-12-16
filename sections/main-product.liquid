@@ -515,20 +515,22 @@
                     <script id="lcly-config-0">
                         var __lcly_channel_domain_0 = "locally";
                         var lcly_config_0 = {
-                          "company_name": "{{ block.settings.locally_company_name }}",
-                          "button_text": "{{ block.settings.locally_button_text }}",
+                          "company_name": {{ block.settings.locally_company_name | default: "" | json }},
+                          "button_text": {{ block.settings.locally_button_text | default: "" | json }},
                           "button_id": "HTML",
-                          "company_id": "{{ block.settings.locally_company_id }}",
+                          "company_id": {{ block.settings.locally_company_id | default: "" | json }},
                           "css": "3",
-                          "color_0": "{{ block.settings.locally_color_0 }}",
-                          "color_1": "{{ block.settings.locally_color_1 }}",
-                          "hover_color_0": "{{ block.settings.locally_hover_color_0 }}",
+                          "color_0": {{ block.settings.locally_color_0 | default: "" | json }},
+                          "color_1": {{ block.settings.locally_color_1 | default: "" | json }},
+                          "hover_color_0": {{ block.settings.locally_hover_color_0 | default: "" | json }},
+                          "enable_buy_online_button": "1",
+                          "buy_online_button_text": {{ block.settings.locally_online_button_text | default: "Buy From Online Retailer" | json }},
                           "n_buy_online_results": "3",
-                          "upc": "{{ product.selected_or_first_available_variant.barcode }}",
+                          "upc": {{ product.selected_or_first_available_variant.barcode | default: "" | json }},
+                          "show_location_prompt": "1",
                           "lang": "en-us",
                           "n_dealers": "3",
-                          "no_link": "1",
-                          "link_opens_modal": "1"
+                          "no_link": "1"
                         };
                         var lcly_query_0 = Object.keys(lcly_config_0)
                         .reduce(function(a, k) {a.push(encodeURIComponent(k) + '=' 
@@ -563,8 +565,8 @@
                       height: auto;
                     }
                     .buy-locally-button-container{
-                      display:block;
-                      height: 60px;
+                      display: flow-root;
+                      min-height: 60px;
                     }
                   </style>
                   {% render 'final-sale-notice', product: product, section_id: section.id %}
@@ -1047,6 +1049,12 @@
           "type":"text",
           "id":"locally_button_text",
           "label": "Button Text"
+        },
+        {
+          "type":"text",
+          "id":"locally_online_button_text",
+          "label": "Online Retailer Button Text",
+          "default": "Buy From Online Retailer"
         },
         {
           "type":"text",
