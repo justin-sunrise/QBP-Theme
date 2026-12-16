@@ -1,10 +1,66 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
-      "type": "main-404"
+      "type": "main-404",
+      "disabled": true,
+      "settings": {}
+    },
+    "rich_text_4b3hHp": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_wYhgdA": {
+          "type": "heading",
+          "settings": {
+            "heading": "Uh Oh! 404",
+            "heading_size": "hxxl",
+            "make_h1": "no"
+          }
+        },
+        "text_UenQtA": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Looks like the page you are looking for is missing. Try visiting the home page to find your way.&nbsp;</p>"
+          }
+        },
+        "button_dfTaD7": {
+          "type": "button",
+          "settings": {
+            "button_label": "Go Back Home",
+            "button_link": "/",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_wYhgdA",
+        "text_UenQtA",
+        "button_dfTaD7"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "rich_text_4b3hHp"
   ]
 }
