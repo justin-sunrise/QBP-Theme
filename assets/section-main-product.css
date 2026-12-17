@@ -507,6 +507,19 @@ a.product__text {
   }
 }
 
+/* With a mouse, only show the arrows while over the gallery or on keyboard focus. Touch screens always show them. */
+@media screen and (min-width: 750px) and (hover: hover) and (pointer: fine) {
+  .product__media-arrow {
+    opacity: 0;
+    transition: opacity var(--duration-short) ease;
+  }
+
+  media-gallery:hover .product__media-arrow,
+  .product__media-arrow:focus-visible {
+    opacity: 1;
+  }
+}
+
 .product__media-icon .icon {
   width: 1.2rem;
   height: 1.4rem;
