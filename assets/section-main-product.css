@@ -696,7 +696,6 @@ a.product__text {
   overflow: auto;
 }
 
-.product-media-modal__content > *:not(.active),
 .product__media-list .deferred-media {
   display: none;
 }
@@ -704,10 +703,6 @@ a.product__text {
 @media screen and (min-width: 750px) {
   .product-media-modal__content {
     padding-bottom: 2rem;
-  }
-
-  .product-media-modal__content > *:not(.active) {
-    display: block;
   }
 
   .product__modal-opener:not(.product__modal-opener--image) {
@@ -804,13 +799,30 @@ a.product__text {
   }
 }
 
-.product-media-modal__content > .product-media-modal__list.product-media-modal__list {
+/* Fits the screen width, up to 90% of its height, so the next image peeks in below */
+.product-media-modal__content img[data-media-id] {
   display: block;
+  width: min(100%, calc(90vh * var(--ratio, 1)));
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.product-media-modal__content > * + .product-media-modal__list,
+.product-media-modal__list > li + li {
+  margin-top: 1.5rem;
 }
 
 @media screen and (max-width: 749px) {
-  .product-media-modal__list > li > [data-media-id]:not(.active) {
-    display: none;
+  /* Keep the last image clear of the phone browser's toolbar */
+  @supports (height: 100dvh) {
+    .product-media-modal__dialog {
+      height: 100dvh;
+    }
+
+    .product-media-modal__content {
+      max-height: 100dvh;
+    }
   }
 }
 
@@ -818,19 +830,6 @@ a.product__text {
   /* Keep the padding inside 100vh, so the top of an image isn't cut off */
   .product-media-modal__content {
     box-sizing: border-box;
-  }
-
-  .product-media-modal__list > li + li {
-    margin-top: 1.5rem;
-  }
-
-  /* 90% of the screen height, so the next image peeks in below */
-  .product-media-modal__content img[data-media-id] {
-    display: block;
-    width: min(100%, calc(90vh * var(--ratio, 1)));
-    height: auto;
-    margin-left: auto;
-    margin-right: auto;
   }
 }
 
