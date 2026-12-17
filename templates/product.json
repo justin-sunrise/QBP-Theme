@@ -96,6 +96,7 @@
         "constrain_to_viewport": true,
         "media_fit": "contain",
         "gallery_layout": "thumbnail_slider",
+        "show_gallery_arrows": true,
         "media_position": "left",
         "image_zoom": "lightbox",
         "mobile_thumbnails": "hide",
