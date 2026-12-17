@@ -25,7 +25,6 @@
         },
         "price": {
           "type": "price",
-          "disabled": true,
           "settings": {
             "show_installments": true
           }
