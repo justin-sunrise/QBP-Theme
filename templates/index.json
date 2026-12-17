@@ -62,9 +62,7 @@
     },
     "featured_collection_zUaqtF": {
       "type": "featured-collection",
-      "custom_css": [
-        ".price {display: none;}"
-      ],
+      "custom_css": [],
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
         "title": "SMALL UPGRADES. BIG DIFFERENCE.",
