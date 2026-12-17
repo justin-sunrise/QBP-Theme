@@ -27,7 +27,7 @@ if (!customElements.get('product-modal')) {
         activeMedia.classList.add('active');
         activeMedia.scrollIntoView();
 
-        const container = this.querySelector('[role="document"]');
+        const container = this.querySelector('.product-media-modal__content');
         container.scrollLeft = (activeMedia.width - container.clientWidth) / 2;
 
         if (
