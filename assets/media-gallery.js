@@ -18,7 +18,21 @@ if (!customElements.get('media-gallery')) {
             .querySelector('button')
             .addEventListener('click', this.setActiveMedia.bind(this, mediaToSwitch.dataset.target, false));
         });
+        this.querySelectorAll('[data-gallery-step]').forEach((button) => {
+          button.addEventListener('click', () => this.stepActiveMedia(Number(button.dataset.galleryStep)));
+        });
         if (this.dataset.desktopLayout.includes('thumbnail') && this.mql.matches) this.removeListSemantic();
+      }
+
+      // Arrows on the main image: move one item at a time and loop at either end
+      stepActiveMedia(step) {
+        const items = Array.from(this.elements.viewer.querySelectorAll('li[data-media-id]'));
+        if (items.length < 2) return;
+        const current = Math.max(
+          items.findIndex((item) => item.classList.contains('is-active')),
+          0
+        );
+        this.setActiveMedia(items[(current + step + items.length) % items.length].dataset.mediaId, false);
       }
 
       onSlideChanged(event) {

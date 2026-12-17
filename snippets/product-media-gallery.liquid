@@ -153,6 +153,30 @@
         </span>
       </button>
     </div>
+    {%- if section.settings.show_gallery_arrows
+      and section.settings.gallery_layout contains 'thumbnail'
+      and media_count > 1
+      and limit != 1
+    -%}
+      <button
+        type="button"
+        class="product__media-arrow product__media-arrow--prev quick-add-hidden"
+        data-gallery-step="-1"
+        aria-label="{{ 'general.slider.previous_slide' | t }}"
+        aria-controls="Slider-Gallery-{{ section.id }}"
+      >
+        {{- 'icon-caret.svg' | inline_asset_content -}}
+      </button>
+      <button
+        type="button"
+        class="product__media-arrow product__media-arrow--next quick-add-hidden"
+        data-gallery-step="1"
+        aria-label="{{ 'general.slider.next_slide' | t }}"
+        aria-controls="Slider-Gallery-{{ section.id }}"
+      >
+        {{- 'icon-caret.svg' | inline_asset_content -}}
+      </button>
+    {%- endif -%}
   </slider-component>
   {%- if first_3d_model -%}
     <button
