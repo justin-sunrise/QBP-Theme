@@ -154,7 +154,7 @@
           "background": "#ffffff",
           "background_gradient": "",
           "text": "#121212",
-          "button": "#007AA7",
+          "button": "#007aa7",
           "button_label": "#ffffff",
           "secondary_button_label": "#121212",
           "shadow": "#121212"
@@ -199,14 +199,14 @@
           "background_gradient": "",
           "text": "#ffffff",
           "button": "#ffffff",
-          "button_label": "#007AA7",
+          "button_label": "#007aa7",
           "secondary_button_label": "#ffffff",
           "shadow": "#121212"
         }
       },
       "scheme-2ad2ea27-4141-4881-8012-35bab28cdffb": {
         "settings": {
-          "background": "#ffffff",
+          "background": "#000000",
           "background_gradient": "linear-gradient(90deg, rgba(0, 0, 0, 1), rgba(2, 2, 2, 0) 100%)",
           "text": "#ffffff",
           "button": "#96ca4f",
