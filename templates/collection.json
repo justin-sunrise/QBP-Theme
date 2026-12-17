@@ -65,9 +65,7 @@
     },
     "product-grid": {
       "type": "main-collection-product-grid",
-      "custom_css": [
-        ".price{display:none;}"
-      ],
+      "custom_css": [],
       "settings": {
         "products_per_page": 16,
         "columns_desktop": 4,
