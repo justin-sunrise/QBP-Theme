@@ -108,6 +108,7 @@
         "constrain_to_viewport": true,
         "media_fit": "contain",
         "gallery_layout": "thumbnail_slider",
+        "show_gallery_arrows": false,
         "media_position": "left",
         "image_zoom": "lightbox",
         "mobile_thumbnails": "hide",
@@ -150,11 +151,27 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "1798050986b9bbf772": {
+      "type": "apps",
+      "blocks": {
+        "klaviyo_reviews_product_reviews_9RphqH": {
+          "type": "shopify://apps/klaviyo-reviews/blocks/product-reviews/db20e365-d984-4ac4-9655-e1588d951ca9",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "klaviyo_reviews_product_reviews_9RphqH"
+      ],
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
     "main",
     "video_F7TKJJ",
-    "related-products"
+    "related-products",
+    "1798050986b9bbf772"
   ]
 }
