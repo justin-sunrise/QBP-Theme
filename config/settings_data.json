@@ -206,7 +206,7 @@
       },
       "scheme-d5ac76d5-c56f-4ccd-97dc-c4c738a24361": {
         "settings": {
-          "background": "#ffffff",
+          "background": "#000000",
           "background_gradient": "linear-gradient(228deg, rgba(3, 3, 3, 0.75), rgba(5, 5, 5, 0.75) 100%)",
           "text": "#ffffff",
           "button": "#db00a1",
