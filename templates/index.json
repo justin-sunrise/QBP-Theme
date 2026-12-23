@@ -46,17 +46,17 @@
       ],
       "name": "t:sections.image-banner.presets.name",
       "settings": {
-        "image": "shopify://shop_images/homepage-hero-image.jpg",
-        "image_overlay_opacity": 0,
+        "image": "shopify://shop_images/20141008_MSW-Lifestyle-9277_106.jpg",
+        "image_overlay_opacity": 30,
         "image_height": "medium",
         "desktop_content_position": "middle-left",
         "show_text_box": false,
         "show_overlay": false,
         "desktop_content_alignment": "left",
-        "color_scheme": "scheme-2ad2ea27-4141-4881-8012-35bab28cdffb",
+        "color_scheme": "scheme-3",
         "image_behavior": "none",
         "mobile_content_alignment": "center",
-        "stack_images_on_mobile": true,
+        "stack_images_on_mobile": false,
         "show_text_below": true
       }
     },
